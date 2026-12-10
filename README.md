@@ -21,7 +21,8 @@ public/            the website (served as-is)
   js/common.js     header, footer, formatting, colors, chart helpers
   js/*.js          one script per page
   shared/sample.js sample data generator (used by the API and as an offline fallback)
-functions/         server code run by Cloudflare (the API)
+worker.js          Cloudflare entry point: sends /api/* to the handlers below
+functions/         API handlers
   api/markets.js        GET /api/markets?period=1D|1W|1M|YTD|1Y|5Y
   api/heatmap.js        GET /api/heatmap?index=spx|dji&period=1D|5D|1M|1Y|10Y
   api/history.js        GET /api/history?sym=AAPL&period=1M
@@ -43,19 +44,20 @@ npm run dev
 
 Then open http://localhost:8788.
 
-## Deploy on Cloudflare Pages (one time, about 5 minutes)
+## Deploy on Cloudflare (Workers)
 
-1. In the Cloudflare dashboard go to **Workers & Pages → Create → Pages → Connect to Git**.
-2. Pick the `marketmap-site` repo.
-3. Build settings: **Framework preset: None**, **Build command: (leave empty)**, **Build output directory: `public`**.
-4. Click **Save and Deploy**. The site goes live at `https://marketmap-site.pages.dev` (or a similar name).
+The site runs as a Cloudflare Worker with static assets: `worker.js` handles `/api/*` and everything in `public/` is served as-is (`wrangler.toml` holds the settings).
 
-After that, every push to `main` redeploys automatically. To use your own domain: project → **Custom domains**.
+1. In the Cloudflare dashboard: **Workers & Pages → Create → Import a repository**, and pick `marketmap-site`.
+2. Leave the defaults (deploy command `npx wrangler deploy`, no build command).
+3. Deploy. The site goes live at `https://marketmap-site.<your-subdomain>.workers.dev`.
+
+Every push to `main` redeploys automatically. To use your own domain: Worker → **Settings → Domains & Routes**.
 
 ## Connecting real market data
 
 1. Choose a provider and get an API key.
-2. In Cloudflare: Pages project → **Settings → Variables and Secrets** → add `DATA_API_KEY` as a **secret**.
+2. In Cloudflare: the Worker → **Settings → Variables and Secrets** → add `DATA_API_KEY` as a **secret**.
 3. Fill in the `TODO(provider)` blocks in `functions/_lib/data.js`. Each function must return the same shape the sample functions return (see `public/shared/sample.js`), so the pages don't change.
 4. Replace the sample annual returns with real yearly total returns (1928–latest) for each asset class, plus inflation.
 
