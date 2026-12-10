@@ -3,6 +3,7 @@
 name = "marketmap-site"
 main = "worker.js"
 compatibility_date = "2026-12-01"
+workers_dev = true   # serve the site at marketmap-site.<account>.workers.dev
 
 [assets]
 directory = "./public"
