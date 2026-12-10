@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarketMap · What markets are doing</title>
+  <meta name="description" content="Nine key market indicators on one screen: stocks, bonds, the dollar, volatility, gold, oil and bitcoin.">
+  <meta name="theme-color" content="#0B0D11">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <header class="site-header"></header>
+  <main class="wrap" id="main">
+    <div class="page-head">
+      <div>
+        <h1 class="display" id="headline">Markets</h1>
+        <div class="lede" id="sub"></div>
+      </div>
+      <div class="seg" id="periods" role="group" aria-label="Time period"></div>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <section class="panel" aria-labelledby="h2h">
+      <div class="panel-head"><h2 class="section" id="h2h">Head to head</h2><div class="note" id="h2h-hint"></div></div>
+      <div class="chart" id="h2h-chart" style="height: 360px; margin-left: 44px"></div>
+      <div class="xlabs" style="margin-left: 44px"><span id="x0"></span><span id="x1"></span></div>
+    </section>
+    <a class="sectors-link" href="/heatmap" style="display: block; text-decoration: none">
+      <div class="panel-head" style="margin: 12px 0 10px"><h2 class="section" id="sec-title">S&amp;P 500 sectors</h2><span style="font-size: 14px; font-weight: 600">Open the heat map →</span></div>
+      <div class="sectors" id="sectors"></div>
+    </a>
+    <a class="cta" href="https://wrigh1ca-code.github.io/retirement-calculator/" target="_blank" rel="noopener" style="margin-top: 12px">
+      <div><h3>Plan your whole retirement</h3><p>Your savings, Social Security, pensions and other income in one plan, with how much income you can expect and what closes any gap.</p></div>
+      <span class="go">Open the Retirement Planner ↗</span>
+    </a>
+  </main>
+  <footer class="site-footer"></footer>
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

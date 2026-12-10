@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asset classes by year · MarketMap</title>
+  <meta name="description" content="Which asset classes won and lost each year, and over rolling 5, 10 and 15-year periods.">
+  <meta name="theme-color" content="#0B0D11">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <header class="site-header"></header>
+  <main class="wrap" id="main">
+    <div>
+      <h1 class="display">Winners rotate</h1>
+      <div class="lede" id="lede"></div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center">
+      <div class="seg" id="modes" role="group" aria-label="Return measure"></div>
+      <div style="display: flex; align-items: center; gap: 8px"><span class="note">Show</span><div class="seg quiet" id="spans" role="group" aria-label="Years shown"></div></div>
+      <button type="button" class="chip" id="crypto" aria-pressed="true" style="min-height: 44px; padding: 0 14px; font-size: 13px; font-weight: 600"></button>
+    </div>
+    <section class="panel" aria-label="Which years feed a column" style="padding: 16px 18px">
+      <div style="font-size: 14px; margin-bottom: 10px"><b id="ex-year"></b> <span class="muted" id="ex-text"></span></div>
+      <div class="timeline" id="timeline" aria-hidden="true"></div>
+      <div class="note" style="margin-top: 8px">Point at any column below to see its window.</div>
+    </section>
+    <div class="keys" id="keys" role="group" aria-label="Highlight an asset class"></div>
+    <div class="quilt-scroll"><div class="quilt" id="quilt"></div></div>
+    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px" class="note">
+      <span id="unit"></span>
+      <span>60/40 = 60% US large cap, 20% Treasuries, 20% IG corporates, rebalanced yearly · IG = investment-grade · Bitcoin history starts 2011</span>
+    </div>
+  </main>
+  <footer class="site-footer"></footer>
+  <script type="module" src="/js/quilt.js"></script>
+</body>
+</html>

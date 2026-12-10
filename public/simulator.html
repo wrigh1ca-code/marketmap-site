@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio simulator · MarketMap</title>
+  <meta name="description" content="Try different investment mixes and see what your savings could have grown to.">
+  <meta name="theme-color" content="#0B0D11">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <header class="site-header"></header>
+  <main class="wrap" id="main">
+    <div class="page-head">
+      <div>
+        <h1 class="display">Build your mix</h1>
+        <div class="lede">Set your savings, split them between assets, and see what two different mixes would have grown to.</div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <div class="seg" id="modes" role="group" aria-label="Return source"></div>
+        <div class="seg quiet" id="dollars" role="group" aria-label="Dollars"></div>
+      </div>
+    </div>
+    <div class="sim">
+      <aside>
+        <section class="panel" style="display: flex; flex-direction: column; gap: 14px">
+          <h2 class="section" style="font-size: 16px">Your savings</h2>
+          <div id="inputs" style="display: flex; flex-direction: column; gap: 14px"></div>
+          <div class="note" id="savings-note"></div>
+        </section>
+        <div id="ports" style="display: flex; flex-direction: column; gap: 16px"></div>
+        <section class="panel" style="display: flex; flex-direction: column; gap: 8px">
+          <h2 class="section" style="font-size: 16px; margin-bottom: 4px">Add more assets</h2>
+          <div id="extras"></div>
+          <div class="note">Gold and these extras have shorter histories. Giving one any weight moves the start of the history window later.</div>
+        </section>
+      </aside>
+      <section class="results" id="results" aria-live="polite"></section>
+    </div>
+  </main>
+  <footer class="site-footer"></footer>
+  <script type="module" src="/js/simulator.js"></script>
+</body>
+</html>

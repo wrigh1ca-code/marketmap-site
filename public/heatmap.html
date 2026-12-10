@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heat maps · MarketMap</title>
+  <meta name="description" content="S&P 500 and Dow Jones heat maps: every company sized by weight and colored by its move.">
+  <meta name="theme-color" content="#0B0D11">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <header class="site-header"></header>
+  <main class="wrap" id="main">
+    <div class="page-head">
+      <div>
+        <h1 class="display" id="title">Heat map</h1>
+        <div class="lede" id="subtitle"></div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <div class="seg" id="indices" role="group" aria-label="Index"></div>
+        <div class="seg" id="periods" role="group" aria-label="Time period"></div>
+      </div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14px; align-items: center">
+      <div class="mono"><span class="muted">Index </span><b id="idx-chg"></b></div>
+      <div><span class="muted">Up </span><b id="adv"></b><span class="muted"> · Down </span><b id="dec"></b></div>
+      <div style="display: flex; align-items: center; gap: 8px; margin-left: auto" class="mono note"><span id="leg-lo"></span><div class="legend-bar" id="legend"></div><span id="leg-hi"></span></div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+      <div style="flex: 999 1 640px; min-width: 0">
+        <div class="heat" id="heat" role="group" aria-label="Heat map tiles"></div>
+        <div class="note" id="foot" style="margin-top: 10px"></div>
+      </div>
+      <aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <div class="panel" id="detail" aria-live="polite"></div>
+        <div class="panel"><h2 class="section" style="font-size: 15px; margin-bottom: 12px" id="sec-h">Sectors</h2><div id="sectors" style="display: flex; flex-direction: column; gap: 7px"></div></div>
+        <div class="panel movers" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+          <div><h2 class="section" style="font-size: 15px; margin-bottom: 8px">Top gainers</h2><div id="gainers"></div></div>
+          <div><h2 class="section" style="font-size: 15px; margin-bottom: 8px">Top losers</h2><div id="losers"></div></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer"></footer>
+  <script type="module" src="/js/heatmap.js"></script>
+</body>
+</html>
